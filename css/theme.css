@@ -1,0 +1,109 @@
+/* Ofer Renovation Contractor, Bat Yam · "from the street into your living room": a full-bleed photographic dive from
+   the beachfront towers, through a night facade, into one lit window that opens onto a sea-view room.
+   Deep sea navy, sand, and the gold of a lit window at dusk. */
+:root {
+  --bg: #f3ede3; --fg: #0f2230; --muted: #5a6670; --line: rgba(15, 34, 48, .13);
+  --accent: #0f2230; --on-accent: #f3ede3; --gold: #e9b76a; --gold-2: #f6d39a; --coral: #d9764c; --sea: #5fb4d6; --surface: #fbf8f2; --ink: #0f2230;
+  --display: "Bellefair", Georgia, serif; --display-weight: 400; --text: "Rubik", system-ui, sans-serif;
+  --radius: 999px; --radius-lg: 6px; --map-filter: saturate(.7) sepia(.1);
+  --hl: rgba(233, 183, 106, .34);
+  --cta-overlay: linear-gradient(180deg, rgba(15,34,48,.25), rgba(15,34,48,.88));
+}
+body { font-family: var(--text); }
+bdi { white-space: nowrap; }
+.brand { font-family: var(--display); font-size: 30px; display: flex; align-items: center; gap: 10px; line-height: 1; }
+.brand small { font-family: var(--text); font-weight: 500; font-size: 13px; opacity: .7; }
+.brand__mark { width: 32px; height: 32px; border-radius: 8px; background: url("../favicon.svg") center / cover; }
+.eyebrow { color: #a8742c; font-weight: 600; letter-spacing: .16em; font-size: 13px; }
+.eyebrow::before { background: var(--gold); }
+.h2 { font-family: var(--display); font-weight: 400; line-height: 1.04; letter-spacing: -.005em; }
+mark.hl { background: linear-gradient(transparent 62%, var(--hl) 62%); color: inherit; }
+.nav:not(.is-scrolled) { color: #f3ede3; }
+
+/* ===== hero: the dive ===== */
+.hero { height: 460vh; }
+.hero__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #0f2230; color: #f3ede3; }
+.dive, .dive__l { position: absolute; inset: 0; }
+.dive__l { overflow: hidden; will-change: transform, opacity, clip-path; }
+.dive__l img { width: 100%; height: 100%; object-fit: cover; }
+.dive__l--1, .dive__l--2 { opacity: 0; }
+.hero__shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(270deg, rgba(15,34,48,.86) 0%, rgba(15,34,48,.5) 36%, rgba(15,34,48,0) 62%), linear-gradient(0deg, rgba(15,34,48,.5), transparent 28%); }
+.hero__copy { position: absolute; z-index: 3; right: var(--pad); top: 50%; translate: 0 -46%; width: min(580px, 46vw); }
+.hero__kicker { color: var(--gold-2); font-weight: 600; letter-spacing: .16em; font-size: 13.5px; }
+.hero h1 { margin-top: 14px; font-family: var(--display); font-weight: 400; font-size: clamp(60px, 6.6vw, 118px); line-height: .95; }
+.hero h1 em { display: block; font-style: normal; color: var(--gold); }
+.hero__caps { list-style: none; position: relative; height: 76px; margin-top: 24px; }
+.hero__caps li { position: absolute; inset: 0; display: grid; align-content: start; gap: 4px; opacity: 0; transform: translateY(14px); transition: opacity .5s, transform .6s var(--ease); }
+.hero__caps li.is-now { opacity: 1; transform: none; }
+.hero__caps strong { font-family: var(--display); font-size: clamp(26px, 2.3vw, 36px); font-weight: 400; }
+.hero__caps small { font-size: 15px; color: rgba(243,237,227,.72); }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.hero .btn--line { color: #f3ede3; border-color: rgba(243,237,227,.45); }
+.depth { position: absolute; z-index: 3; left: var(--pad); bottom: 30px; display: flex; align-items: center; gap: 12px; font-size: 12.5px; font-weight: 600; letter-spacing: .12em; color: rgba(243,237,227,.7); }
+.depth i { position: relative; width: clamp(120px, 16vw, 220px); height: 2px; background: rgba(243,237,227,.25); }
+.depth b { position: absolute; inset: 0; background: var(--gold); transform-origin: 100% 50%; transform: scaleX(var(--p, 0)); }
+.hero__scroll { position: absolute; z-index: 3; bottom: 26px; left: 50%; translate: -50% 0; font-size: 13px; letter-spacing: .08em; color: rgba(243,237,227,.6); opacity: calc(1 - var(--p, 0) * 8); }
+
+/* ===== sections ===== */
+.band { --band-bg: var(--ink); --band-fg: #f3ede3; border: 0; }
+.band__track span { font-family: var(--display); font-size: 1.2em; }
+.band__track i { color: var(--gold); font-style: normal; }
+.stats dd { font-family: var(--display); font-weight: 400; color: var(--ink); }
+.stats dt { color: #a8742c; }
+.statement__text { margin-top: 22px; font-family: var(--display); font-size: clamp(30px, 3.4vw, 56px); line-height: 1.25; max-width: 30ch; }
+.card__num { font-family: var(--display); }
+.ctaband h2, .quoteband h2 { font-family: var(--display); font-weight: 400; }
+.contact__phone { display: inline-block; margin-top: 22px; font-family: var(--display); font-size: clamp(50px, 8vw, 120px); line-height: 1; color: var(--ink); }
+.footer-wrap { background: var(--ink); color: #f3ede3; }
+.footer__xl .word { font-family: var(--display); color: #f3ede3; }
+
+/* renovating by the sea */
+.seaside { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(30px, 5vw, 90px); align-items: start; background: var(--ink); color: #f3ede3; }
+.seaside .lead { color: rgba(243,237,227,.75); margin-top: 18px; }
+.seaside .eyebrow { color: var(--gold-2); }
+.seaside__img { position: sticky; top: 110px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius-lg); }
+.seaside__img img { width: 100%; height: 100%; object-fit: cover; }
+.tips { list-style: none; display: grid; gap: 2px; margin-top: 34px; counter-reset: t; }
+.tip { display: grid; grid-template-columns: 56px 1fr; column-gap: 18px; padding: 26px 0; border-top: 1px solid rgba(243,237,227,.14); }
+.tip__n { grid-row: span 2; font-family: var(--display); font-size: 34px; color: var(--gold); line-height: 1; }
+.tip h3 { font-family: var(--display); font-weight: 400; font-size: clamp(25px, 2.2vw, 34px); }
+.tip p { margin-top: 6px; color: rgba(243,237,227,.72); line-height: 1.7; max-width: 58ch; }
+
+/* ===== hours ===== */
+.hours { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(36px, 6vw, 100px); align-items: center; background: var(--surface); }
+.hours .h2 { margin-top: 14px; font-size: clamp(38px, 4.2vw, 68px); }
+.opennow { margin: 22px 0 28px; font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 10px; min-height: 1.6em; }
+.opennow .dot { width: 12px; height: 12px; border-radius: 50%; background: #b9b0a4; flex: none; }
+.opennow .dot--open { background: #22c55e; animation: open-pulse 2s infinite; }
+@keyframes open-pulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.6); } 100% { box-shadow: 0 0 0 12px rgba(34,197,94,0); } }
+.week { list-style: none; display: grid; gap: 8px; }
+.week li { display: grid; grid-template-columns: 76px 1fr 116px; gap: 18px; align-items: center; padding: 14px 20px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.week li.is-today { background: var(--ink); color: #f3ede3; border-color: var(--ink); }
+.week li.is-today em { color: var(--gold-2); }
+.week span { font-weight: 600; }
+.week em { font-style: normal; color: var(--muted); font-size: 15px; text-align: left; direction: ltr; font-variant-numeric: tabular-nums; }
+.week b { position: relative; height: 6px; border-radius: 3px; background: rgba(15,34,48,.08); overflow: hidden; }
+.week li.is-today b { background: rgba(255,255,255,.16); }
+.week b::after { content: ""; position: absolute; top: 0; bottom: 0; right: calc((var(--from) - 7) / 14 * 100%); width: calc((var(--to) - var(--from)) / 14 * 100%); background: var(--gold); border-radius: 3px; transform-origin: 100% 50%; transform: scaleX(0); transition: transform 1.2s var(--ease); }
+.week.is-in b::after { transform: scaleX(1); }
+.week .is-closed { opacity: .5; }
+.week .is-closed em { direction: rtl; }
+
+@media (max-width: 900px) {
+  .hero { height: 400vh; }
+  .hero__shade { background: linear-gradient(0deg, rgba(15,34,48,.92) 0%, rgba(15,34,48,.65) 42%, rgba(15,34,48,.05) 72%); }
+  .hero__copy { top: auto; bottom: 90px; translate: none; left: var(--pad); width: auto; }
+  .hero h1 { font-size: clamp(48px, 13vw, 76px); }
+  .hero__caps { height: 66px; margin-top: 14px; }
+  .hero__cta .btn { padding: 0 16px; min-height: 46px; font-size: 15px; }
+  .depth { top: 84px; bottom: auto; }
+  .hero__scroll { display: none; }
+  .seaside, .hours { grid-template-columns: 1fr; }
+  .seaside__img { position: relative; top: 0; aspect-ratio: 16 / 10; }
+  .brand small { display: none; }
+}
+@media (max-width: 560px) {
+  .week li { grid-template-columns: 58px 1fr 96px; padding: 12px 14px; gap: 10px; }
+  .week em { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .hero { height: auto; } .hero__stage { position: relative; min-height: 100svh; } }
